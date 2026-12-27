@@ -1,0 +1,13 @@
+/*
+ * Purpose: TypeScript settings for the browser tests.
+ * How it works: The same rules as the app, plus the types of Node, because the tests read files.
+ */
+{
+  "extends": "../tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.playwright.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": ["."],
+  "exclude": ["report", "results"]
+}

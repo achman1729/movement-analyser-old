@@ -1,3 +1,8 @@
+/**
+ * Purpose: The only file that knows how MediaPipe numbers its points.
+ * How it works: It looks up each joint's point number, then turns its position from a share of the
+ * frame (0 to 1) into pixels. Another pose model would only need its own version of this file.
+ */
 import { JOINT_NAMES, type JointName, type Skeleton } from '../engine/types'
 
 /** The point number MediaPipe Pose Landmarker (33 points) uses for each named joint. */
@@ -43,6 +48,7 @@ export function fromMediaPipe(
   const skeleton: Skeleton = {}
   for (const name of JOINT_NAMES) {
     const point = landmarks[MEDIAPIPE_INDEX[name]]
+    // Leave out a joint the model didn't return, instead of guessing where it is.
     if (point) {
       skeleton[name] = {
         x: point.x * width,

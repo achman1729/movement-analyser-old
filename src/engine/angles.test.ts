@@ -1,3 +1,8 @@
+/**
+ * Purpose: Unit tests for angles.ts.
+ * How it works: It measures a made-up skeleton at the bottom of a squat, where the answers are
+ * known. Runs with `pnpm test`, without a browser.
+ */
 import { describe, expect, it } from 'vitest'
 import { nearSide, sideAngles } from './angles'
 import type { Joint, Skeleton } from './types'

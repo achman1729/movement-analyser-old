@@ -1,3 +1,5 @@
+# Purpose: What stays out of git: generated files, downloads and your videos.
+# How it works: One name or pattern per line. Git skips everything that matches.
 # Logs
 logs
 *.log
@@ -24,3 +26,10 @@ dist-ssr
 *.sw?
 public/wasm
 public/models/*.task
+
+# Your videos: too big for git, and private
+clips
+
+# Reports from the browser tests
+playwright/report
+playwright/results

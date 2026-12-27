@@ -1,3 +1,8 @@
+/**
+ * Purpose: Draws what the model found on the canvas that lies over the video.
+ * How it works: It clears the last drawing, then draws the bones, the line of the back and the
+ * joints. The joints come last, so they end up on top.
+ */
 import type { JointName, Skeleton } from '../engine/types'
 
 /** Pairs of joints joined by a line when the skeleton is drawn. */
@@ -30,8 +35,8 @@ export function visibilityColor(visibility: number): string {
 }
 
 /**
- * Draws bones between joints the model sees well, then every joint coloured by
- * how visible it is. The canvas should be sized to the video's own pixels.
+ * Draws one frame. The canvas must have the video's own size in pixels, because that is what the
+ * joint positions are measured in. Bones only appear between joints the model sees well.
  */
 export function drawSkeleton(
   ctx: CanvasRenderingContext2D,
@@ -40,11 +45,12 @@ export function drawSkeleton(
 ): void {
   const { width, height } = ctx.canvas
   ctx.clearRect(0, 0, width, height)
+  // Lines and dots grow with the video, so they look equally thick on a small and a large one.
   const scale = Math.max(width, height) / 1000
   const lineWidth = Math.max(2, 4 * scale)
 
   ctx.lineCap = 'round'
-  // A dark outline under each bone keeps it readable on bright backgrounds.
+  // Bones: drawn twice, because a dark line underneath keeps them readable on bright backgrounds.
   for (const [color, widthFactor] of [
     ['rgba(0, 0, 0, 0.55)', 2],
     ['rgba(255, 255, 255, 0.95)', 1],
@@ -62,8 +68,30 @@ export function drawSkeleton(
     }
   }
 
+  // The line of the back: also a dark line with a coloured one on top.
+  const { back, ...joints } = skeleton
+  if (back) {
+    ctx.beginPath()
+    back.forEach((point, i) => {
+      if (!point) return
+      // Leave a gap in the line wherever a point is missing.
+      if (back[i - 1]) ctx.lineTo(point.x, point.y)
+      else ctx.moveTo(point.x, point.y)
+    })
+    ctx.lineJoin = 'round'
+    for (const [color, widthFactor] of [
+      ['rgba(0, 0, 0, 0.55)', 2.2],
+      ['#a3e635', 1.4],
+    ] as const) {
+      ctx.strokeStyle = color
+      ctx.lineWidth = lineWidth * widthFactor
+      ctx.stroke()
+    }
+  }
+
+  // Joints: a dot with a thin dark edge, coloured by how well the model sees it.
   const radius = Math.max(3, 7 * scale)
-  for (const joint of Object.values(skeleton)) {
+  for (const joint of Object.values(joints)) {
     if (!joint) continue
     ctx.beginPath()
     ctx.arc(joint.x, joint.y, radius, 0, Math.PI * 2)

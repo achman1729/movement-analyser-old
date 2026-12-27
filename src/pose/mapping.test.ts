@@ -1,3 +1,8 @@
+/**
+ * Purpose: Unit tests for mapping.ts.
+ * How it works: It places a few of MediaPipe's points by hand and checks where the joints end up.
+ * Runs with `pnpm test`, without a browser.
+ */
 import { describe, expect, it } from 'vitest'
 import { angleDeg } from '../engine/geometry'
 import { fromMediaPipe, MEDIAPIPE_INDEX, type NormalizedPoint } from './mapping'

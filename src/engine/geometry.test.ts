@@ -1,3 +1,8 @@
+/**
+ * Purpose: Unit tests for geometry.ts.
+ * How it works: It measures angles whose answers are known, such as a right angle. Runs with
+ * `pnpm test`, without a browser.
+ */
 import { describe, expect, it } from 'vitest'
 import { angleDeg } from './geometry'
 

@@ -1,6 +1,8 @@
-// Downloads the MediaPipe Pose Landmarker models into public/models.
-// Usage: pnpm models         (lite, full and heavy)
-//        pnpm models full    (just one)
+/**
+ * Purpose: Downloads MediaPipe's pose models into public/models. They are too big to keep in git.
+ * How it works: Run `pnpm models` for lite, full and heavy, or `pnpm models full` for just one. It
+ * skips models you already have.
+ */
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,6 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const targetDir = join(root, 'public', 'models')
 mkdirSync(targetDir, { recursive: true })
 
+// The names typed after "pnpm models", checked for typing mistakes.
 const requested = process.argv.slice(2)
 const unknown = requested.filter((name) => !VARIANTS.includes(name))
 if (unknown.length > 0) {
@@ -25,6 +28,7 @@ if (unknown.length > 0) {
 }
 const variants = requested.length > 0 ? requested : VARIANTS
 
+/** Downloads one model, trying each address until one works. */
 async function download(variant) {
   const file = join(targetDir, `pose_landmarker_${variant}.task`)
   if (existsSync(file) && statSync(file).size > 0) {
@@ -32,6 +36,7 @@ async function download(variant) {
     return
   }
   for (const url of urlsFor(variant)) {
+    // No connection counts as "didn't work", so the next address still gets a try.
     const response = await fetch(url).catch(() => null)
     if (!response?.ok) continue
     const bytes = Buffer.from(await response.arrayBuffer())
@@ -42,6 +47,7 @@ async function download(variant) {
   console.error(`✗ ${variant}: could not download it from Google's model storage.`)
   console.error('  Check your internet connection, or open one of these in a browser:')
   for (const url of urlsFor(variant)) console.error(`  ${url}`)
+  // Carry on with the other models, but let the command end as failed.
   process.exitCode = 1
 }
 

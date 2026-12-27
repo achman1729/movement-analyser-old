@@ -1,3 +1,7 @@
+/**
+ * Purpose: The rules for `pnpm lint`, which points out likely mistakes in the code.
+ * How it works: It combines the recommended rules for JavaScript, TypeScript and React.
+ */
 import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -6,7 +10,8 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // Folders full of generated files.
+  globalIgnores(['dist', 'playwright/report', 'playwright/results']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
