@@ -1,14 +1,20 @@
-# Purpose: Builds these documents into a website after every push to the docs branch.
-# How it works: The build fails when a link points to a page that doesn't exist.
+# Purpose: Publishes these documents as a website after every push to the docs branch.
+# How it works: Two jobs, one after the other. "build" turns the Markdown files into a website.
+# "publish" hands it to GitHub Pages. If the build fails, for example because a link points to a page
+# that doesn't exist, nothing is published and the last version stays online.
 name: Docs
 
 on:
   push:
     branches: [docs]
 
-# Reading is all the build needs.
+# Reading is all the build needs. Only the publish job may change the website.
 permissions:
   contents: read
+
+# One run at a time. Of the pushes that come in meanwhile, only the newest is published.
+concurrency:
+  group: pages
 
 jobs:
   build:
@@ -30,3 +36,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .vitepress/dist
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
