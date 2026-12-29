@@ -1,0 +1,60 @@
+# Purpose: The checks that Harness runs on a pull request, next to GitHub Actions.
+# How it works: Harness reads the repository, then one step runs the same commands as the "check" job
+# in .github/workflows/ci.yml. If you change the commands in one file, change them in the other too.
+# It uses no secrets. The connector "github" is your GitHub sign-in inside Harness, and it needs API
+# access switched on so that the result shows up on the pull request.
+pipeline:
+  name: Movement analyser
+  identifier: movement_analyser
+  orgIdentifier: default
+  projectIdentifier: movement_analyser
+  properties:
+    ci:
+      codebase:
+        connectorRef: github
+        repoName: movement-analyser
+        build: <+input>
+        # Harness starts with an empty SHA-1 repository, and git refuses to fetch our SHA-256 commits
+        # into that. These two lines switch the empty repository to SHA-256 first.
+        preFetchCommand: |-
+          git config core.repositoryformatversion 1
+          git config extensions.objectformat sha256
+  stages:
+    - stage:
+        name: Check
+        identifier: check
+        type: CI
+        spec:
+          cloneCodebase: true
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec: {}
+          execution:
+            steps:
+              - step:
+                  name: Lint, test and build
+                  identifier: lint_test_build
+                  type: Run
+                  spec:
+                    # The same Node version as in .nvmrc.
+                    image: node:22
+                    shell: Bash
+                    envVariables:
+                      CI: 'true'
+                    command: |-
+                      set -e
+                      npm install --global pnpm@12
+                      pnpm install --frozen-lockfile
+                      pnpm lint
+                      pnpm format:check
+                      pnpm typecheck
+                      pnpm test
+                      pnpm build
+        failureStrategies:
+          - onFailure:
+              errors: [AllErrors]
+              action:
+                type: MarkAsFailure
