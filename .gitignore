@@ -29,6 +29,7 @@ public/models/*.task
 
 # Your videos: too big for git, and private
 clips
+playwright/squat-3s.mp4
 
 # Reports from the browser tests
 playwright/report

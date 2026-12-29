@@ -2,6 +2,7 @@
  * Purpose: Browser tests for the parts the unit tests can't reach: loading the model, reading the
  * video and drawing the skeleton.
  * How it works: Playwright uses the app like a person would, with a 3-second clip of one squat.
+ * The clip shows a drawn figure, not a real person, so it can safely be in a public project.
  * Runs with `pnpm test:playwright`.
  */
 import { readFile } from 'node:fs/promises'
@@ -10,10 +11,10 @@ import { expect, type Page, test } from '@playwright/test'
 import { sideAngles } from '../src/engine/angles'
 import { recordingFromJson } from '../src/engine/recording'
 
-/** One squat: 3 seconds at 30 frames per second, with the bottom at 1.4 seconds. */
-const CLIP = join(import.meta.dirname, 'squat-3s.mp4')
+/** One squat: 3 seconds at 30 frames per second, with the bottom at 1.5 seconds. */
+const CLIP = join(import.meta.dirname, 'drawn-squat-3s.mp4')
 const FRAMES = 90
-const BOTTOM = { time: 1.41, frame: 43, knee: 59 }
+const BOTTOM = { time: 1.51, frame: 46, knee: 62 }
 
 /** Opens the app, chooses the clip and presses Analyse. */
 async function startAnalysis(page: Page) {
