@@ -1,0 +1,8 @@
+# Purpose: What Prettier leaves alone: generated files, downloads and your saved joints.
+# How it works: One name or pattern per line, as in .gitignore.
+dist
+coverage
+public/wasm
+public/models/*.task
+fixtures
+pnpm-lock.yaml

@@ -1,0 +1,9 @@
+/*
+ * Purpose: The list of TypeScript projects that `pnpm typecheck` goes through.
+ * How it works: The app and the tool settings each have their own settings, because they run
+ * in different places.
+ */
+{
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
+}
