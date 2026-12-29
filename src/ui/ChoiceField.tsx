@@ -20,7 +20,7 @@ export function ChoiceField<Value extends string | number>({
   choices,
   disabled,
   onChange,
-}: ChoiceFieldProps<Value>) {
+}: Readonly<ChoiceFieldProps<Value>>) {
   /** The browser hands back plain text, so look up which choice it belongs to. */
   function handleChange(text: string) {
     const chosen = choices.find(([choice]) => String(choice) === text)

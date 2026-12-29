@@ -20,5 +20,10 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
+    // `pnpm test:coverage` shows which lines the unit tests run, and saves that for SonarQube.
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      reporter: ['text', 'lcovonly'],
+    },
   },
 })

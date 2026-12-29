@@ -20,10 +20,10 @@ describe('angleDeg', () => {
   })
 
   it('gives the same answer whichever way round the outer points go', () => {
-    const a = { x: 3, y: 7 }
-    const b = { x: 1, y: 2 }
-    const c = { x: 8, y: 1 }
-    expect(angleDeg(a, b, c)).toBeCloseTo(angleDeg(c, b, a))
+    const hip = { x: 3, y: 7 }
+    const knee = { x: 1, y: 2 }
+    const ankle = { x: 8, y: 1 }
+    expect(angleDeg(hip, knee, ankle)).toBeCloseTo(angleDeg(ankle, knee, hip))
   })
 
   it('returns NaN when an outer point sits on the joint', () => {

@@ -5,7 +5,7 @@
 import { Paper, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material'
 import type { Analysis } from '../video/analyseVideo'
 
-export function TimingPanel({ analysis }: { analysis: Analysis }) {
+export function TimingPanel({ analysis }: Readonly<{ analysis: Analysis }>) {
   const { frames, fps } = analysis.recording
   const { delegate, modelMs, readMs, totalSeconds, repeats } = analysis.timing
   const found = frames.filter((skeleton) => skeleton !== null).length
