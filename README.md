@@ -15,7 +15,13 @@ git fetch origin
 git worktree add ../movement-analyser-docs docs
 ```
 
-From then on, change a file in `movement-analyser-docs/pages`, then commit and push in that folder:
+From then on, work in the `movement-analyser-docs` folder. Pull first, because the branch can also change on GitHub:
+
+```bash
+git pull
+```
+
+Then change a file in `pages`, commit and push:
 
 ```bash
 git add .
@@ -60,6 +66,7 @@ Link to other pages by their file, as in `[build plan](./build-plan.md)`. That w
 
 | What you see | What to do |
 | --- | --- |
+| `git push` says `rejected` | The branch changed on GitHub in the meantime. Run `git pull --rebase`, then push again. |
 | The `build` job says `Found dead link` | A page links to a file that doesn't exist. The message names both. The last version stays online until you fix it. |
 | The `publish` job says `Branch "docs" is not allowed to deploy` | In the repository's **Settings › Environments › github-pages**, add `docs` under **Deployment branches and tags**. |
 | The `publish` job says `Ensure GitHub Pages has been enabled` | In **Settings › Pages**, set **Source** to **GitHub Actions**. |
