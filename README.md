@@ -46,7 +46,7 @@ Open the address it prints. The page follows every time you save a file.
 
 ## Add a page
 
-1. Create a Markdown file in `pages`, such as `pages/week-4.md`.
+1. Create a Markdown file in `pages`, such as `pages/epic-5.md`.
 2. Add a line for it to `sidebar` in `.vitepress/config.ts`, so it shows up in the menu.
 
 Link to other pages by their file, as in `[build plan](./build-plan.md)`. That works on the page and on GitHub.

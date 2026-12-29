@@ -264,19 +264,19 @@ Each epic is a milestone made up of features. Tick a feature off when it works. 
   Play the video with the stored skeleton synced to it.
 - [ ] **Feature 3: Trace the back line**
 
-  Find the edge of your back and save it with the joints (Step 11 of the [Week 2 guide](./week-2.md#step-11-check-your-back-line)).
+  Find the edge of your back and save it with the joints.
 
 ### Epic 5: Test in real browsers
 
 - [ ] **Feature 1: Test the app with Playwright**
 
-  Run the whole app in Chrome on a 3-second clip (Step 12 of the [Week 2 guide](./week-2.md#step-12-test-the-app-in-a-real-browser-with-playwright)).
+  Run the whole app in Chrome on a 3-second clip.
 - [ ] **Feature 2: Run the browser tests on GitHub**
 
   Make them pass on every push. They use a drawn test clip, so the repository can stay public.
 - [ ] **Feature 3: Check the app in Safari**
 
-  Fix how pictures reach the model, then try the app in Safari itself (Step 2 of the [Week 3 guide](./week-3.md#step-2-make-safari-reliable)).
+  Fix how pictures reach the model, then try the app in Safari itself.
 
 ### Epic 6: Measure the joint angles
 
@@ -300,10 +300,10 @@ Each epic is a milestone made up of features. Tick a feature off when it works. 
   Side-view squat sets, filmed with the recording guide.
 - [ ] **Feature 2: Label the clips**
 
-  Note rep counts and depth calls for those 10 clips in the app (Step 8 of the [Week 3 guide](./week-3.md#step-8-film-and-label-your-clips)).
+  Note rep counts and depth calls for those 10 clips in the app.
 - [ ] **Feature 3: Correct the knee angle**
 
-  Measure knee angles by hand on those clips, then correct the app’s angle with them (Step 9 of the [Week 3 guide](./week-3.md#step-9-check-the-accuracy-and-correct-it)).
+  Measure knee angles by hand on those clips, then correct the app’s angle with them.
 
 ### Epic 8: Count and measure reps
 

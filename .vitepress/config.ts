@@ -10,7 +10,7 @@ const REPOSITORY = 'https://github.com/achman1729/movement-analyser'
 
 export default defineConfig({
   title: 'Movement analyser',
-  description: 'Plans and guides for a web app that analyses your squat from a video.',
+  description: 'Plans for a web app that analyses your squat from a video.',
   lang: 'en-AU',
   // The page lives at achman1729.github.io/movement-analyser/, not at the top of that address.
   base: '/movement-analyser/',
@@ -21,7 +21,7 @@ export default defineConfig({
   lastUpdated: true,
   // Turns "- [ ]" and "- [x]" into checkboxes.
   markdown: { config: (md) => void md.use(taskLists) },
-  // The guides hold whole files of code, so their pages are larger than Vite would like.
+  // A page that holds whole files of code is larger than Vite would like.
   vite: { build: { chunkSizeWarningLimit: 2000 } },
 
   themeConfig: {
@@ -29,7 +29,6 @@ export default defineConfig({
     nav: [
       { text: 'Build plan', link: '/build-plan' },
       { text: 'Release plan', link: '/release-plan' },
-      { text: 'Guides', link: '/week-1', activeMatch: '/week-' },
     ],
     sidebar: [
       {
@@ -37,14 +36,6 @@ export default defineConfig({
         items: [
           { text: 'Build plan', link: '/build-plan' },
           { text: 'Release plan', link: '/release-plan' },
-        ],
-      },
-      {
-        text: 'Step-by-step guides',
-        items: [
-          { text: 'Week 1: Epics 1 and 2', link: '/week-1' },
-          { text: 'Week 2: Epics 3 to 5', link: '/week-2' },
-          { text: 'Week 3: Epics 5 to 7', link: '/week-3' },
         ],
       },
     ],

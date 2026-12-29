@@ -155,7 +155,7 @@ The last line is new. It moves `main` on GitHub up to `release`.
 
 ## Every epic from now on
 
-Epic 5 is next, so it’s the example here. The [Week 3 guide](./week-3.md) has these commands in place for Epics 5, 6 and 7.
+Epic 5 is next, so it’s the example here.
 
 ### Start the epic
 
