@@ -1,0 +1,10 @@
+# Purpose: Settings for pnpm, which installs the packages.
+# How it works: pnpm reads this file on every install.
+
+# esbuild has to run its own install script.
+allowBuilds:
+  esbuild: true
+
+# VitePress 1.6 asks for Vite 5, which has known security problems. Vite 6 has the fixes and works too.
+overrides:
+  vite: ^6.4.6

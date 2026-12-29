@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="532" viewBox="0 0 760 532" role="img" aria-label="Everything runs in the browser; no server touches your videos" font-size="13"><style>:root{--card:#fff;--ink:#1f2328;--quiet:#59636e;--edge:#8c959f;--accent:#1976d2;--tint:#eef1f4}@media (prefers-color-scheme:dark){:root{--card:#1b1b1f;--ink:#e6e6ea;--quiet:#a5abb5;--edge:#7a828e;--accent:#90caf9;--tint:#26272d}}text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}</style>
+<rect width="760" height="532" rx="8" fill="var(--card)"/><defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--edge)"></path></marker></defs>
+<text x="24" y="34" font-size="15" font-weight="600" fill="var(--ink)">Everything runs in the browser; no server touches your videos</text>
+<g>
+<rect x="230" y="52" width="300" height="56" rx="8" fill="none" stroke="var(--edge)" stroke-width="1.25"></rect><text x="242" y="76" font-weight="600" fill="var(--ink)">Static host (Vercel or Netlify)</text>
+<text x="242" y="92" font-size="11.5" fill="var(--ink)">Serves the app and the pose model files</text>
+</g>
+<g>
+<path d="M380 108V144" fill="none" stroke="var(--edge)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#arch-arrow)"></path><text x="392" y="130" font-size="11.5" fill="var(--quiet)">loads once, then cached for offline use</text>
+</g>
+<g>
+<rect x="24" y="144" width="712" height="364" rx="8" fill="none" stroke="var(--edge)" stroke-width="1.25"></rect><text x="40" y="166" font-weight="600" fill="var(--ink)">On your phone or laptop, inside the browser</text>
+</g>
+<g fill="none" stroke="var(--edge)" stroke-width="1.25">
+<path d="M240 216H280" marker-end="url(#arch-arrow)"></path><path d="M480 216H520" marker-end="url(#arch-arrow)"></path><path d="M620 252V300" marker-end="url(#arch-arrow)"></path><path d="M520 336H480" marker-end="url(#arch-arrow)"></path><path d="M280 336H240" marker-end="url(#arch-arrow)"></path><path d="M380 420V372" marker-end="url(#arch-arrow)"></path><path d="M140 372V420" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"></path></g>
+<g>
+<rect x="40" y="180" width="200" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--edge)" stroke-width="1.25"></rect><text x="52" y="204" font-weight="600" fill="var(--ink)">Upload screen</text>
+<text x="52" y="220" font-size="11.5" fill="var(--ink)">Choose a clip from your</text>
+<text x="52" y="236" font-size="11.5" fill="var(--ink)">camera roll</text>
+</g>
+<g>
+<rect x="280" y="180" width="200" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--edge)" stroke-width="1.25"></rect><text x="292" y="204" font-weight="600" fill="var(--ink)">Frame stepper</text>
+<text x="292" y="220" font-size="11.5" fill="var(--ink)">Seeks the video at 30 or</text>
+<text x="292" y="236" font-size="11.5" fill="var(--ink)">60 fps, rising timestamps</text>
+</g>
+<g>
+<rect x="520" y="180" width="200" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--edge)" stroke-width="1.25"></rect><text x="532" y="204" font-weight="600" fill="var(--ink)">Pose worker</text>
+<text x="532" y="220" font-size="11.5" fill="var(--ink)">MediaPipe Pose Landmarker,</text>
+<text x="532" y="236" font-size="11.5" fill="var(--ink)">VIDEO mode, off main thread</text>
+</g>
+<g>
+<rect x="520" y="300" width="200" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--edge)" stroke-width="1.25"></rect><text x="532" y="324" font-weight="600" fill="var(--ink)">Named joints</text>
+<text x="532" y="340" font-size="11.5" fill="var(--ink)">Model points mapped to</text>
+<text x="532" y="356" font-size="11.5" fill="var(--ink)">hip, knee, heel and more</text>
+</g>
+<g>
+<rect x="280" y="300" width="200" height="72" rx="8" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="2"></rect><text x="292" y="324" font-weight="600" fill="var(--ink)">Analysis engine</text>
+<text x="292" y="340" font-size="11.5" fill="var(--ink)">Pure TypeScript: angles,</text>
+<text x="292" y="356" font-size="11.5" fill="var(--ink)">reps, metrics, checks</text>
+</g>
+<g>
+<rect x="40" y="300" width="200" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--edge)" stroke-width="1.25"></rect><text x="52" y="324" font-weight="600" fill="var(--ink)">Report screen</text>
+<text x="52" y="340" font-size="11.5" fill="var(--ink)">Skeleton overlay, angle</text>
+<text x="52" y="356" font-size="11.5" fill="var(--ink)">chart, rep table, flags</text>
+</g>
+<g>
+<rect x="280" y="420" width="200" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--edge)" stroke-width="1.25"></rect><text x="292" y="444" font-weight="600" fill="var(--ink)">Exercise profiles</text>
+<text x="292" y="460" font-size="11.5" fill="var(--ink)">Joints, rep signal, checks</text>
+<text x="292" y="476" font-size="11.5" fill="var(--ink)">per exercise and view</text>
+</g>
+<g>
+<rect x="40" y="420" width="200" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--edge)" stroke-width="1.25"></rect><text x="52" y="444" font-weight="600" fill="var(--ink)">IndexedDB</text>
+<text x="52" y="460" font-size="11.5" fill="var(--ink)">Saved analyses, so past</text>
+<text x="52" y="476" font-size="11.5" fill="var(--ink)">sets reopen instantly</text>
+</g>
+<text x="630" y="280" font-size="11.5" fill="var(--quiet)">landmarks</text>
+<text x="390" y="400" font-size="11.5" fill="var(--quiet)">profile</text>
+<text x="150" y="400" font-size="11.5" fill="var(--quiet)">save and reopen</text>
+</svg>

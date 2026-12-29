@@ -1,0 +1,6 @@
+# Purpose: What git leaves out: the installed packages and the finished website.
+# How it works: One name or pattern per line.
+node_modules
+.vitepress/cache
+.vitepress/dist
+.DS_Store

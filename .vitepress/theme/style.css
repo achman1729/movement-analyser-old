@@ -1,0 +1,57 @@
+/*
+ * Purpose: The look of the documentation page: the app's blue, and small fixes for long guides.
+ * How it works: VitePress brings its own design, and this changes only what's listed here.
+ */
+:root {
+  --vp-c-brand-1: #1565c0;
+  --vp-c-brand-2: #1976d2;
+  --vp-c-brand-3: #1976d2;
+  --vp-c-brand-soft: rgb(25 118 210 / 12%);
+  --vp-font-family-base: system-ui, sans-serif;
+}
+
+.dark {
+  --vp-c-brand-1: #90caf9;
+  --vp-c-brand-2: #64b5f6;
+  --vp-c-brand-3: #1976d2;
+  --vp-c-brand-soft: rgb(100 181 246 / 16%);
+}
+
+/* A long file scrolls inside its own box, so the next step is never far away. */
+.vp-doc div[class*='language-'] pre {
+  max-height: 30rem;
+  overflow: auto;
+}
+
+/* A checkbox takes the place of the bullet. */
+.vp-doc .contains-task-list {
+  list-style: none;
+}
+
+.vp-doc .task-list-item-checkbox {
+  margin: 0 0.2em 0 -1.25em;
+}
+
+.vp-doc .task-list-item > p {
+  margin: 0;
+}
+
+.vp-doc .task-list-item + .task-list-item {
+  margin-top: 0.75rem;
+}
+
+/* On a phone, tighter cells leave more room for the words. */
+@media (max-width: 640px) {
+  .vp-doc th,
+  .vp-doc td {
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+.VPHero .text {
+  text-wrap: balance;
+}
+
+.VPHero .image-src {
+  border-radius: 12px;
+}
