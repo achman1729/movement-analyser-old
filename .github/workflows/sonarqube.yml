@@ -1,0 +1,36 @@
+# Purpose: Checks the quality of our own code, and how much of the new code has unit tests.
+# How it works: It runs the unit tests with coverage, then sends the code and that report to
+# SonarQube Cloud. It needs the secret SONAR_TOKEN. The free plan only handles one main branch and
+# the pull requests into it, so this runs for release and not for pull requests into an epic.
+name: SonarQube
+
+on:
+  push:
+    branches: [release]
+  pull_request:
+    branches: [release]
+
+permissions:
+  contents: read
+
+jobs:
+  sonarqube:
+    # GitHub keeps secrets away from pull requests that come from someone else's copy (a fork).
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:coverage
+      # Pinned to one exact commit (v9.0.0), because this step gets to see the token.
+      - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

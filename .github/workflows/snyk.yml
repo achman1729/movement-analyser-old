@@ -1,0 +1,41 @@
+# Purpose: Looks for known security problems in the packages the app uses, and in our own code.
+# How it works: Snyk checks every pull request, and every push to release. It needs the secret
+# SNYK_TOKEN. After a push to release it also remembers all packages, build tools included, and sends
+# an email when a new problem turns up in one of them.
+name: Snyk
+
+on:
+  push:
+    branches: [release]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  SNYK: npx --yes snyk@1.1310.0
+
+jobs:
+  snyk:
+    # GitHub keeps secrets away from pull requests that come from someone else's copy (a fork).
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      # Only the packages that ship with the app. It fails on a high or critical problem that has a
+      # fix; without a fix there would be nothing to do.
+      - name: Check the app's packages
+        run: $SNYK test --severity-threshold=high --fail-on=upgradable
+      # Runs even if the step above fails, so one run shows everything.
+      - name: Check our own code
+        if: ${{ !cancelled() }}
+        run: $SNYK code test --severity-threshold=high
+      - name: Watch all packages
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        run: $SNYK monitor --dev
