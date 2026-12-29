@@ -67,7 +67,7 @@ Ten epics fill six build weeks. At 20 hours each that makes 120 hours, plus a bu
 
 | Week | Epic | Finished when |
 | --- | --- | --- |
-| 1 | [Epic 1: Setup app](#epic-1-setup-app)<br>Scaffold the repo, download the pose models | The app starts, and GitHub’s checks pass |
+| 1 | [Epic 1: Setup app](#epic-1-setup-app)<br>Scaffold the repo, pose models, Snyk and SonarQube, Harness | The app starts, and the checks from GitHub, Snyk, SonarQube and Harness pass |
 | 1 | [Epic 2: Draw skeleton on a canvas over the video](#epic-2-draw-skeleton-on-a-canvas-over-the-video)<br>Joints on the paused frame, skeleton, phone check | The skeleton tracks your own clip on laptop and phone |
 | 2 | [Epic 3: Analyse the whole video](#epic-3-analyse-the-whole-video)<br>Every frame, Web Worker, model switch, timings | A 30-second set processes with no skipped frames |
 | 2 | [Epic 4: Replay and save the set](#epic-4-replay-and-save-the-set)<br>Saved joints, synced replay, back line | The skeleton follows the whole replay, and the joints are saved |
@@ -226,6 +226,12 @@ Each epic is a milestone made up of features. Tick a feature off when it works. 
 - [ ] **Feature 2: Download the pose models**
 
   The lite, full and heavy models go into `/public/models`.
+- [ ] **Feature 3: Add Snyk and SonarQube**
+
+  Snyk looks for known security problems in the packages and in your own code, on every pull request. SonarQube Cloud checks code quality and test coverage on pull requests into `release`, which is all its free plan covers. Both need your accounts and the secrets `SNYK_TOKEN` and `SONAR_TOKEN`.
+- [ ] **Feature 4: Configure Harness**
+
+  Connect the repository to Harness, and let a pipeline run the project’s checks on every pull request. Test first that Harness can read this repository, because it uses git’s newer SHA-256 format.
 
 ### Epic 2: Draw skeleton on a canvas over the video
 
