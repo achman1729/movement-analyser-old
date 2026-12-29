@@ -18,7 +18,7 @@ jobs:
         with:
           # The whole history, because every page shows when it was last changed.
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 12
       - uses: actions/setup-node@v5
